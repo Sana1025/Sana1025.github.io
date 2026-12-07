@@ -205,6 +205,24 @@ p { line-height:1.65; }
   .contact-link { width:100%; justify-content:space-between; }
 }
 
+
+/* Pair a compact hobby list with the skills overview. */
+.skills-hobbies { display:grid; grid-template-columns:minmax(230px,.72fr) minmax(0,1.7fr); gap:42px; align-items:start; margin-bottom:78px; }
+.hobbies-section, .skills-section { margin:0; }
+.hobby-list { display:grid; grid-template-columns:1fr; margin:0; padding:0; border-top:1px solid var(--line); list-style:none; }
+.hobby-list li { padding:13px 4px; border-bottom:1px solid var(--line); color:var(--ink); font-size:1rem; font-weight:600; }
+.skills-hobbies .skill-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px; }
+.skills-hobbies .skill-card { min-width:0; }
+@media (max-width:760px) {
+  .skills-hobbies { grid-template-columns:1fr; gap:34px; margin-bottom:56px; }
+  .hobby-list { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .hobby-list li { padding:12px 8px; text-align:center; }
+}
+@media (max-width:480px) {
+  .skills-hobbies .skill-grid { grid-template-columns:1fr; }
+  .hobby-list li { padding:12px 4px; font-size:.9rem; }
+}
+
 </style>
 </head>
 <body>
@@ -228,7 +246,7 @@ p { line-height:1.65; }
       <div class="hero-copy">
         <p class="eyebrow">About me · Convergence Security</p>
         <h1>Hi, I’m Sahana.</h1>
-        <p class="hero-lede">I’m a Computer Science graduate student majoring in Convergence Security at Kyung Hee University, with a background in Information Science and Engineering. My interests include AI, cybersecurity, and systems.</p>
+        <p class="hero-lede">I completed my B.E. in Information Science and Engineering at Dayananda Sagar Academy of Technology and Management in Bengaluru. I’m now pursuing an M.S. in Computer Science, majoring in Convergence Security, at Kyung Hee University. My interests include AI, cybersecurity, and computer systems. In my projects, I’ve explored language model safety, threat detection, and data forwarding.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="cv.html">CV <span aria-hidden="true">↗</span></a>
           <a class="button button-outline" href="https://github.com/Sana1025" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -257,18 +275,7 @@ p { line-height:1.65; }
       </div>
     </section>
 
-    <section class="hobbies-section section-wrap" id="hobbies">
-      <div class="hobbies-block">
-        <div class="hobby-heading">
-          <div><p class="eyebrow">Outside research</p><h2>Hobbies</h2></div>
-        </div>
-        <div class="hobby-grid" aria-label="Hobbies">
-          <article class="hobby-card"><h3>Karate</h3></article>
-          <article class="hobby-card"><h3>Badminton</h3></article>
-          <article class="hobby-card"><h3>Judo</h3></article>
-        </div>
-      </div>
-    </section>
+    
 
     <section class="work-section section-wrap" id="work">
       <div class="section-heading">
@@ -417,7 +424,19 @@ p { line-height:1.65; }
     </section>
 
 
-    <section class="skills-section section-wrap" id="skills">
+    <section class="skills-hobbies section-wrap" aria-label="Hobbies and skills">
+      <section class="hobbies-section" id="hobbies">
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">Outside research</p><h2>Hobbies</h2></div>
+        </div>
+        <ul class="hobby-list">
+          <li>Karate</li>
+          <li>Badminton</li>
+          <li>Judo</li>
+        </ul>
+      </section>
+
+      <section class="skills-section" id="skills">
       <div class="skills-block">
         <div class="section-heading compact-heading">
           <div><p class="eyebrow">My toolkit</p><h2>Skills</h2></div>
@@ -429,6 +448,7 @@ p { line-height:1.65; }
           <article class="skill-card"><span class="skill-number">04</span><h3>Mathematics</h3><div class="skill-chips"><span>Linear algebra</span><span>Probability &amp; statistics</span></div></article>
         </div>
       </div>
+    </section>
     </section>
 
     <section class="education-section section-wrap" id="education">
