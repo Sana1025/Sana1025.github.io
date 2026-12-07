@@ -13,31 +13,45 @@
     h1, h2, h3 { letter-spacing: -.025em; }
     .wordmark { letter-spacing: -.06em; }
     .hero-art { min-height: auto; align-items: stretch; border-radius: 0; background: none; }
-    .research-map { position: relative; width: 100%; max-width: 465px; margin-left: auto; padding: 29px 28px 22px; overflow: hidden; border: 1px solid #e4e9e5; border-radius: 24px; background: linear-gradient(145deg, #fff 0%, #f6f8f4 100%); box-shadow: 0 18px 50px rgba(35,52,59,.08); }
-    .research-map::before { position: absolute; top: -62px; right: -48px; width: 170px; height: 170px; border: 1px solid #e8eee9; border-radius: 50%; content: ""; }
-    .research-map::after { position: absolute; top: -35px; right: -20px; width: 112px; height: 112px; border: 1px dashed #e0e9e2; border-radius: 50%; content: ""; }
-    .map-heading { position: relative; z-index: 1; display: flex; align-items: end; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e5eae6; }
-    .map-heading .eyebrow { margin-bottom: 8px; font-size: .66rem; }
-    .map-heading h2 { margin: 0; font-size: 1.55rem; }
-    .map-note { padding-bottom: 3px; color: #8b9690; font-size: .68rem; }
-    .map-entry { position: relative; z-index: 1; display: grid; grid-template-columns: 36px 1fr 30px; align-items: center; gap: 12px; min-height: 82px; border-bottom: 1px solid #e9ede9; }
-    .map-entry:last-of-type { border-bottom: 0; }
-    .map-track { position: relative; display: flex; align-self: stretch; align-items: center; justify-content: center; }
-    .map-track > span { z-index: 1; display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid #d9e5dd; border-radius: 10px; background: #fff; color: #527a64; font-size: .68rem; font-weight: 700; }
-    .map-entry:not(:last-of-type) .map-track::after { position: absolute; top: calc(50% + 15px); bottom: -27px; left: 50%; width: 1px; background: #dce5df; content: ""; }
-    .map-copy h3 { margin: 0 0 5px; font-size: 1.05rem; }
-    .map-copy p { margin: 0; color: #738079; font-size: .74rem; line-height: 1.35; }
-    .map-copy b { color: #a7b5ac; font-weight: 400; }
-    .map-orbit { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid #d8e5dd; border-radius: 50%; }
-    .map-orbit i { width: 7px; height: 7px; border-radius: 50%; background: #77a68c; }
-    .map-systems .map-track > span, .map-systems .map-orbit { border-color: #dce5ec; }
-    .map-systems .map-orbit i { background: #829bb0; }
-    .map-security .map-track > span, .map-security .map-orbit { border-color: #eee2d8; }
-    .map-security .map-orbit i { background: #c38b69; }
-    .map-footer { display: flex; align-items: center; gap: 10px; padding-top: 17px; color: #527a64; font-size: .7rem; font-weight: 700; }
-    .map-footer i { width: 22px; height: 1px; background: #ccd9d0; }
-    @media (max-width: 850px) { .research-map { padding: 25px 21px 20px; } .map-heading h2 { font-size: 1.38rem; } }
-    @media (max-width: 640px) { .hero-art { min-height: auto; margin-top: 20px; } .research-map { max-width: none; padding: 23px 19px 18px; } .map-entry { grid-template-columns: 32px 1fr 26px; gap: 9px; } .map-copy h3 { font-size: 1rem; } .map-copy p { font-size: .7rem; } }
+    .research-map { position: relative; width: 100%; max-width: 465px; margin-left: auto; padding: 28px 24px 20px; overflow: hidden; border: 1px solid #e4e9e5; border-radius: 24px; background: linear-gradient(145deg, #fff 0%, #f6f8f4 100%); box-shadow: 0 18px 50px rgba(35,52,59,.08); }
+    .research-map::before, .research-map::after { display: none; }
+    .domain-map-heading { position: relative; z-index: 5; display: flex; align-items: end; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e5eae6; }
+    .domain-map-heading .eyebrow { margin-bottom: 8px; font-size: .66rem; }
+    .domain-map-heading h2 { margin: 0; font-size: 1.48rem; }
+    .domain-note { padding-bottom: 3px; color: #8b9690; font-size: .68rem; }
+    .domain-circles { position: relative; width: 100%; max-width: 405px; height: 304px; margin: 8px auto 4px; }
+    .domain-circle { position: absolute; display: grid; width: 184px; height: 184px; place-items: start center; border: 1px solid; border-radius: 50%; }
+    .domain-circle span { display: block; width: 118px; padding: 7px 8px; border-radius: 10px; color: #384740; font-size: .76rem; font-weight: 700; line-height: 1.15; text-align: center; }
+    .domain-ai { top: 8px; left: calc(50% - 174px); border-color: #9eb8a6; background: rgba(220,236,225,.66); }
+    .domain-ai span { margin-top: 30px; }
+    .domain-security { top: 8px; left: calc(50% - 42px); border-color: #9fb2c0; background: rgba(222,233,240,.62); }
+    .domain-security span { margin-top: 30px; }
+    .domain-systems { top: 112px; left: calc(50% - 174px); border-color: #b1b49f; background: rgba(233,234,218,.62); }
+    .domain-systems span { align-self: end; margin-bottom: 21px; }
+    .domain-xr { top: 112px; left: calc(50% - 42px); border-style: dashed; border-color: #c49c80; background: rgba(245,228,213,.58); }
+    .domain-xr span { align-self: end; margin-bottom: 21px; }
+    .researcher-chip { position: absolute; z-index: 4; top: 118px; left: 50%; display: grid; width: 72px; height: 72px; place-items: center; transform: translateX(-50%); border: 1px solid #d6dfd8; border-radius: 50%; background: rgba(255,255,255,.96); box-shadow: 0 6px 18px rgba(40,55,48,.12); color: #527a64; font-size: .67rem; font-weight: 700; line-height: 1.1; text-align: center; }
+    .domain-legend { display: flex; justify-content: center; gap: 18px; padding: 8px 0 0; color: #77837c; font-size: .68rem; }
+    .domain-legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .domain-legend i { width: 9px; height: 9px; border: 1px solid #9eb8a6; border-radius: 50%; background: #dcece1; }
+    .domain-legend .exploring { border-style: dashed; border-color: #c49c80; background: #f5e4d5; }
+    @media (max-width: 850px) { .research-map { padding: 25px 18px 18px; } .domain-map-heading h2 { font-size: 1.35rem; } }
+    @media (max-width: 640px) {
+      .hero-art { min-height: auto; margin-top: 20px; }
+      .research-map { max-width: none; padding: 22px 14px 17px; }
+      .domain-map-heading h2 { font-size: 1.28rem; }
+      .domain-circles { height: 265px; }
+      .domain-circle { width: 150px; height: 150px; }
+      .domain-circle span { width: 106px; padding: 6px 5px; font-size: .68rem; }
+      .domain-ai, .domain-systems { left: calc(50% - 142px); }
+      .domain-security, .domain-xr { left: calc(50% - 8px); }
+      .domain-ai, .domain-security { top: 10px; }
+      .domain-systems, .domain-xr { top: 94px; }
+      .domain-ai span, .domain-security span { margin-top: 23px; }
+      .domain-systems span, .domain-xr span { margin-bottom: 16px; }
+      .researcher-chip { top: 88px; width: 62px; height: 62px; font-size: .61rem; }
+      .domain-legend { gap: 12px; font-size: .64rem; }
+    }
   </style>
 </head>
 <body>
@@ -68,28 +82,23 @@
         </div>
       </div>
 
-      <div class="hero-art" aria-label="Map of research areas and example projects">
+      <div class="hero-art" aria-label="Overlapping research domains showing current experience and areas to explore">
         <div class="research-map">
-          <div class="map-heading">
-            <div><p class="eyebrow">Research map</p><h2>Questions I explore</h2></div>
-            <span class="map-note">Selected work</span>
+          <div class="domain-map-heading">
+            <div><p class="eyebrow">Research map</p><h2>Where my interests meet</h2></div>
+            <span class="domain-note">Worked + exploring</span>
           </div>
-          <div class="map-entry map-ai">
-            <div class="map-track"><span>01</span><i></i></div>
-            <div class="map-copy"><h3>AI &amp; safety</h3><p>ToolFence <b>·</b> LLM refusal</p></div>
-            <span class="map-orbit" aria-hidden="true"><i></i></span>
+          <div class="domain-circles" role="img" aria-label="AI and safety, cybersecurity and privacy, and systems and networking overlap with each other and with XR and human-centered security, an area I am exploring. Their intersection forms my research direction.">
+            <div class="domain-circle domain-ai"><span>AI &amp; Safety</span></div>
+            <div class="domain-circle domain-security"><span>Cybersecurity &amp; Privacy</span></div>
+            <div class="domain-circle domain-systems"><span>Systems &amp; Networking</span></div>
+            <div class="domain-circle domain-xr"><span>XR &amp; Human-Centered Security</span></div>
+            <div class="researcher-chip">Researcher</div>
           </div>
-          <div class="map-entry map-systems">
-            <div class="map-track"><span>02</span><i></i></div>
-            <div class="map-copy"><h3>Systems &amp; networking</h3><p>Autonomous vehicle data forwarding</p></div>
-            <span class="map-orbit" aria-hidden="true"><i></i></span>
+          <div class="domain-legend">
+            <span><i></i>Worked in</span>
+            <span><i class="exploring"></i>Exploring</span>
           </div>
-          <div class="map-entry map-security">
-            <div class="map-track"><span>03</span><i></i></div>
-            <div class="map-copy"><h3>Detection &amp; security</h3><p>Keylogger detection <b>·</b> anomaly detection</p></div>
-            <span class="map-orbit" aria-hidden="true"><i></i></span>
-          </div>
-          <div class="map-footer"><span>Explore</span><i></i><span>Build</span><i></i><span>Evaluate</span></div>
         </div>
       </div>
     </section>
