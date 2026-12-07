@@ -8,6 +8,37 @@
   <title>Sahana Ashok | Research & Computing</title>
   <link rel="stylesheet" href="style.css?v=20261207">
   <link rel="stylesheet" href="portfolio-sections.css?v=2">
+  <style>
+    html, body, body * { font-family: "Times New Roman", Times, serif !important; }
+    h1, h2, h3 { letter-spacing: -.025em; }
+    .wordmark { letter-spacing: -.06em; }
+    .hero-art { min-height: auto; align-items: stretch; border-radius: 0; background: none; }
+    .research-map { position: relative; width: 100%; max-width: 465px; margin-left: auto; padding: 29px 28px 22px; overflow: hidden; border: 1px solid #e4e9e5; border-radius: 24px; background: linear-gradient(145deg, #fff 0%, #f6f8f4 100%); box-shadow: 0 18px 50px rgba(35,52,59,.08); }
+    .research-map::before { position: absolute; top: -62px; right: -48px; width: 170px; height: 170px; border: 1px solid #e8eee9; border-radius: 50%; content: ""; }
+    .research-map::after { position: absolute; top: -35px; right: -20px; width: 112px; height: 112px; border: 1px dashed #e0e9e2; border-radius: 50%; content: ""; }
+    .map-heading { position: relative; z-index: 1; display: flex; align-items: end; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e5eae6; }
+    .map-heading .eyebrow { margin-bottom: 8px; font-size: .66rem; }
+    .map-heading h2 { margin: 0; font-size: 1.55rem; }
+    .map-note { padding-bottom: 3px; color: #8b9690; font-size: .68rem; }
+    .map-entry { position: relative; z-index: 1; display: grid; grid-template-columns: 36px 1fr 30px; align-items: center; gap: 12px; min-height: 82px; border-bottom: 1px solid #e9ede9; }
+    .map-entry:last-of-type { border-bottom: 0; }
+    .map-track { position: relative; display: flex; align-self: stretch; align-items: center; justify-content: center; }
+    .map-track > span { z-index: 1; display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid #d9e5dd; border-radius: 10px; background: #fff; color: #527a64; font-size: .68rem; font-weight: 700; }
+    .map-entry:not(:last-of-type) .map-track::after { position: absolute; top: calc(50% + 15px); bottom: -27px; left: 50%; width: 1px; background: #dce5df; content: ""; }
+    .map-copy h3 { margin: 0 0 5px; font-size: 1.05rem; }
+    .map-copy p { margin: 0; color: #738079; font-size: .74rem; line-height: 1.35; }
+    .map-copy b { color: #a7b5ac; font-weight: 400; }
+    .map-orbit { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid #d8e5dd; border-radius: 50%; }
+    .map-orbit i { width: 7px; height: 7px; border-radius: 50%; background: #77a68c; }
+    .map-systems .map-track > span, .map-systems .map-orbit { border-color: #dce5ec; }
+    .map-systems .map-orbit i { background: #829bb0; }
+    .map-security .map-track > span, .map-security .map-orbit { border-color: #eee2d8; }
+    .map-security .map-orbit i { background: #c38b69; }
+    .map-footer { display: flex; align-items: center; gap: 10px; padding-top: 17px; color: #527a64; font-size: .7rem; font-weight: 700; }
+    .map-footer i { width: 22px; height: 1px; background: #ccd9d0; }
+    @media (max-width: 850px) { .research-map { padding: 25px 21px 20px; } .map-heading h2 { font-size: 1.38rem; } }
+    @media (max-width: 640px) { .hero-art { min-height: auto; margin-top: 20px; } .research-map { max-width: none; padding: 23px 19px 18px; } .map-entry { grid-template-columns: 32px 1fr 26px; gap: 9px; } .map-copy h3 { font-size: 1rem; } .map-copy p { font-size: .7rem; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
