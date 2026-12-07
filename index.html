@@ -95,8 +95,8 @@ p { line-height:1.65; }
 .flow-result { color:var(--ink); }
 .metric-row strong { color:var(--ink); }
 .small-note { color:var(--muted); }
-.timeline { border:0; }
-.timeline-item { grid-template-columns:165px 24px minmax(0,1fr); gap:18px; padding:25px 0 28px; border:0; }
+.timeline { border:0 !important; }
+.timeline-item { grid-template-columns:165px 24px minmax(0,1fr); gap:18px; padding:25px 0 28px; border:0 !important; }
 .timeline-date { color:#58636d; font-size:.9rem !important; }
 .timeline-marker::before { background:#d8d8d4; }
 .timeline-marker span { border-color:#f4e9e3; background:var(--mint-deep); box-shadow:0 0 0 1px #caa99b; }
@@ -120,12 +120,13 @@ p { line-height:1.65; }
 .compact-heading { margin-bottom:22px; }
 .compact-heading h2, .hobby-heading h2 { font-size:clamp(1.75rem,2.5vw,2.15rem) !important; }
 .skill-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:start; }
-.skill-card { min-height:0; padding:16px; }
+.skill-card { min-height:0 !important; height:auto !important; align-self:start; padding:16px; }
 .skill-number { color:#747e85; font-size:.8rem !important; }
 .skill-card h3 { margin:8px 0; font-size:1.08rem !important; }
 .skill-chips { gap:7px; }
 .skill-chips span { padding:5px 8px; border:1px solid var(--line); border-radius:7px; background:#f6f5f3; color:#505d67; font-size:.83rem !important; }
 .hobbies-section { margin-bottom:92px; }
+.skills-section { margin-bottom:52px; }
 .hobbies-block { padding:0; border-radius:0; background:none; }
 .hobby-heading { align-items:end; margin-bottom:22px; }
 .hobby-heading > p { color:var(--muted); font-size:.95rem !important; }
