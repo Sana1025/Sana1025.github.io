@@ -6,6 +6,7 @@
   <meta name="description" content="A worldwide space for graduate students to share their experiences.">
   <meta name="theme-color" content="#f8f8f3">
   <title>Grad Voices</title>
+  <meta name="referrer" content="no-referrer">
   <style>/* Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -217,7 +218,7 @@ h1:lang(ko) em{font-style:normal}
       <a href="#" class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Grad Voices</span></a>
       <nav aria-label="Main">
         <a class="nav-stories" href="#stories">Stories</a>
-        <a class="button primary" href="https://grad-voices.pointyblackbird64.chatgpt.site/?write=1">Share your story</a>
+        <button type="button" class="button primary open-write">Share your story</button>
       </nav>
     </div>
   </header>
@@ -228,10 +229,10 @@ h1:lang(ko) em{font-style:normal}
         <h1 id="hero-title"><span>Grad school</span><br><em>can be hard.</em></h1>
         <p class="intro">A place to talk about what you’re going through in graduate school, wherever you study. International and local students everywhere are welcome.</p>
         <div class="actions">
-          <a class="button primary" href="https://grad-voices.pointyblackbird64.chatgpt.site/?write=1">Share your story</a>
+          <button class="button primary open-write" type="button">Share your story</button>
           <a href="#stories" class="button outline">Read the stories</a>
         </div>
-        <p class="privacy"><span class="lock" aria-hidden="true"></span><span>No account or sign-in needed to submit. Stories are reviewed before publication.</span></p>
+        <p class="privacy"><span class="lock" aria-hidden="true"></span><span>No account or sign-in needed to submit.</span></p>
       </div>
       <div class="hero-art" aria-hidden="true">
         <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit orbit-three"></span>
@@ -248,7 +249,7 @@ h1:lang(ko) em{font-style:normal}
         <div class="filters" id="filters" role="group" aria-label="Filter by topic"></div>
         <div class="board-selects"><label><span class="sr-only">Country</span><select id="story-country"></select></label></div>
       </div>
-      <p id="board-status" class="board-status" role="status">Loading stories…</p><a id="board-fallback" class="button outline" href="https://grad-voices.pointyblackbird64.chatgpt.site/#stories" hidden>Open the live story board</a>
+      <p id="board-status" class="board-status" role="status">Loading stories…</p><button id="board-fallback" class="button outline" type="button" hidden>Retry loading stories</button>
       <div class="cards" id="cards"></div>
     </section>
 
@@ -257,10 +258,29 @@ h1:lang(ko) em{font-style:normal}
       <div><h2 id="guidelines-title">Before you share</h2>
         <p>Write only what you’re comfortable having others read. Leave out names, universities, labs, and details that could identify you or anyone else. A moderator reads each story before it appears on the board.</p>
       </div>
-      <a class="button outline" href="https://grad-voices.pointyblackbird64.chatgpt.site/?write=1">Share your story</a>
+      <button class="button outline open-write" type="button">Share your story</button>
     </section>
   </main>
   <footer class="shell footer"><a href="#" class="brand">Grad Voices</a><small>A worldwide graduate student community</small></footer>
+
+  <dialog id="write" aria-labelledby="write-title">
+    <div class="dialog-head"><h2 id="write-title">Share your story</h2><button class="close" type="button" aria-label="Close" data-close>×</button></div>
+    <p>No sign-in is needed. Write in English; a moderator will review your story before it appears on the board.</p>
+    <p class="callout">Leave out names, universities, labs, and other identifying details.</p>
+    <p class="field-hint">Grad Voices does not store an account, email address or IP address alongside your submission. The hosting service may process technical request data.</p>
+    <form id="story-form">
+      <div class="form-row single">
+        <label><span>Topic</span><select name="topic" id="form-topic" required></select></label>
+      </div>
+      <label><span>Country (optional)</span><select name="country" id="form-country" aria-describedby="country-hint"></select><small id="country-hint" class="field-hint">Choose a country you are comfortable sharing, such as where you are from or study. It will be shown publicly if your story is approved. Leave blank if it could identify you.</small></label>
+      <label><span>Title</span><input name="title" minlength="3" maxlength="100" required placeholder="Give your story a short title"></label>
+      <label><span>Your experience</span><textarea name="body" rows="6" minlength="20" maxlength="4000" required placeholder="What happened? What do you wish others understood?"></textarea></label>
+      <span id="count" class="counter">0 / 4000</span>
+      <label class="consent"><input name="consent" type="checkbox" required><span>I removed identifying details and agree that my story, including any country I select, can appear on the board after review.</span></label>
+      <button class="button primary" type="submit">Submit for review</button>
+    </form>
+    <p class="feedback" id="write-status" role="status"></p>
+  </dialog>
 
   <dialog id="story-view" aria-labelledby="view-title">
     <div class="dialog-head"><div><p id="view-meta" class="tag"></p><h2 id="view-title"></h2></div><button class="close" type="button" aria-label="Close" data-close>×</button></div>
@@ -290,6 +310,30 @@ const filters=$('#filters');filters.replaceChildren(...Object.entries(topics).ma
 $('#story-country').replaceChildren(new Option('All countries','all'),...codes.map(code=>[code,countryName(code)]).sort((a,b)=>a[1].localeCompare(b[1],'en')).map(([c,n])=>new Option(n,c)));
 $('#story-country').addEventListener('change',event=>{country=event.target.value;render()});
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
-async function load(){try{const r=await fetch(host+'/api/stories',{credentials:'omit'});if(!r.ok)throw Error('load');const data=await r.json();if(!Array.isArray(data.stories))throw Error('response');stories=data.stories.filter(s=>s.language==='en'&&typeof s.title==='string'&&typeof s.body==='string');status='ready'}catch{status='unavailable'}render()};load();</script>
+async function load(){status='loading';render();try{const r=await fetch(host+'/api/stories',{credentials:'omit'});if(!r.ok)throw Error('load');const data=await r.json();if(!Array.isArray(data.stories))throw Error('response');stories=data.stories.filter(s=>s.language==='en'&&typeof s.title==='string'&&typeof s.body==='string');status='ready'}catch{status='unavailable'}render()};$('#board-fallback').addEventListener('click',load);load();
+const form=$('#story-form'), dialog=$('#write'), feedback=$('#write-status');
+const topicInput=$('#form-topic');
+topicInput.replaceChildren(new Option('Choose a topic',''),...Object.entries(topics).filter(([id])=>id!=='all').map(([id,label])=>new Option(label,id)));
+$('#form-country').replaceChildren(new Option('Prefer not to share',''),...codes.map(code=>[code,countryName(code)]).sort((a,b)=>a[1].localeCompare(b[1],'en')).map(([c,n])=>new Option(n,c)));
+const updateCount=()=>{$('#count').textContent=form.elements.body.value.length+' / 4000'};
+form.elements.body.addEventListener('input',updateCount);
+function openWrite(){if(form.hidden){form.hidden=false;feedback.textContent='';}dialog.showModal();}
+document.querySelectorAll('.open-write').forEach(b=>b.addEventListener('click',openWrite));
+if(new URL(location.href).searchParams.has('write'))openWrite();
+form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const submit=form.querySelector('button[type=submit]');
+ submit.disabled=true;feedback.textContent='Submitting for review…';
+ const fields=new FormData(form);
+ try {
+  const response=await fetch(host+'/api/stories',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',body:JSON.stringify({...Object.fromEntries(fields),language:'en',consent:fields.has('consent')})});
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw Error(result.error||'unavailable');
+  feedback.textContent='Your story was submitted for review.';
+  form.reset();updateCount();form.hidden=true;
+ }catch(e){
+  feedback.textContent=e.message==='invalid'?'Check the topic, title, story length and consent before submitting.':e.message==='rate'?'The submission queue is busy. Please try again later.':'Something went wrong. Your story has not been confirmed as submitted. Please try again.';
+ }finally{submit.disabled=false;}
+});</script>
 </body>
 </html>
